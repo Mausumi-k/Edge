@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/chat_provider.dart';
-import '../models/chat.dart';
-import 'chat_screen.dart';
+import '../../providers/chat_provider.dart';
+import '../../models/chat.dart';
+import '../chat/chat_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -66,9 +66,7 @@ class HomeScreen extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ChatScreen(
-                  chatId: newChat.id,
-                ),
+                builder: (_) => const ChatScreen()
               ),
             );
           }
@@ -143,14 +141,12 @@ class _ChatCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: () {
-          provider.openChat(chat.id);
+          provider.selectChat(chat);
 
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => ChatScreen(
-                chatId: chat.id,
-              ),
+              builder: (_) => const ChatScreen()
             ),
           );
         },

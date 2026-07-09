@@ -1,10 +1,19 @@
+import 'package:hive/hive.dart';
+
 import 'chat_message.dart';
 
-class Chat {
-  final String id;
+part 'chat.g.dart';
+
+@HiveType(typeId: 1)
+class Chat extends HiveObject {
+  @HiveField(0)
+  String id;
+
+  @HiveField(1)
   String title;
 
-  final List<ChatMessage> messages;
+  @HiveField(2)
+  List<ChatMessage> messages;
 
   Chat({
     required this.id,

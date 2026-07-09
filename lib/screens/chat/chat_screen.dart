@@ -6,12 +6,7 @@ import '../../widgets/chat_bubble.dart';
 import '../../widgets/typing_indicator.dart';
 
 class ChatScreen extends StatefulWidget {
-  final String chatId;
-
-  const ChatScreen({
-    super.key,
-    required this.chatId,
-  });
+  const ChatScreen({super.key});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -23,17 +18,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider =
-          Provider.of<ChatProvider>(context, listen: false);
-
-      provider.openChat(widget.chatId);
-
-      _scrollToBottom();
-    });
-  }
+  super.initState();
+}
 
   @override
   void dispose() {
@@ -98,9 +84,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       vertical: 16,
                     ),
                     itemCount: messages.length +
-                        (provider.isTyping ? 1 : 0),
+                        (provider.isLoading ? 1 : 0),
                     itemBuilder: (context, index) {
-                      if (provider.isTyping &&
+                      if (provider.isLoading &&
                           index == messages.length) {
                         return const Padding(
                           padding: EdgeInsets.symmetric(vertical: 8),
@@ -111,7 +97,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       final message = messages[index];
 
                       return ChatBubble(
-                        message: message,
+                        chat: message,
                       );
                     },
                   ),
@@ -161,10 +147,10 @@ class _ChatScreenState extends State<ChatScreen> {
                         AnimatedScale(
                           duration:
                               const Duration(milliseconds: 180),
-                          scale: provider.isTyping ? 0.9 : 1,
+                          scale: provider.isLoading ? 0.9 : 1,
                           child: FloatingActionButton.small(
                             heroTag: "send_button",
-                            onPressed: provider.isTyping
+                            onPressed: provider.isLoading
                                 ? null
                                 : () => _sendMessage(provider),
                             child: const Icon(Icons.send_rounded),
